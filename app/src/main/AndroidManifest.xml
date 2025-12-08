@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.otoservice">
 
     <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -50,7 +51,7 @@
         <!-- Notification Listener Service -->
         <service
             android:name=".autoreply.AutoReplyNotificationListener"
-            android:exported="false"
+            android:exported="true"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
