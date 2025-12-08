@@ -56,4 +56,11 @@ object IstanbulDistricts {
     fun getDistrictNames(): List<String> {
         return districts.map { it.name }
     }
+
+    /**
+     * Returns all districts indexed by their names for quick lookup
+     */
+    fun getAllDistricts(): Map<String, District> {
+        return districts.associateBy { it.name }
+    }
 }
