@@ -1,5 +1,6 @@
 package com.example.otoservice
 
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
@@ -111,10 +112,11 @@ class LocationFragment : Fragment() {
     private fun loadSettings() {
         selectedDistricts = prefsManager.getSelectedDistricts().toMutableList()
         val interval = prefsManager.getLocationUpdateInterval()
-        
+
         updateSelectedDistrictsUI()
-        updateIntervalSeekBar.progress = interval / 60
-        intervalValueText.text = "${interval / 60} dakika"
+        val minutes = ((interval + 59) / 60).coerceAtLeast(1)
+        updateIntervalSeekBar.progress = minutes
+        intervalValueText.text = "$minutes dakika"
     }
     
     private fun updateSelectedDistrictsUI() {
@@ -142,8 +144,9 @@ class LocationFragment : Fragment() {
     }
     
     private fun showDistrictPicker() {
-        val allDistricts = IstanbulDistricts.getAllDistricts()
-        val districtNames = allDistricts.keys.sorted().toTypedArray()
+        val districtNames = IstanbulDistricts.getDistrictNames()
+            .sorted()
+            .toTypedArray()
         val checkedItems = BooleanArray(districtNames.size) { index ->
             selectedDistricts.contains(districtNames[index])
         }
@@ -156,7 +159,7 @@ class LocationFragment : Fragment() {
         builder.setMultiChoiceItems(
             districtNames,
             checkedItems
-        ) { dialog, which, isChecked ->
+        ) { dialog: DialogInterface, which: Int, isChecked: Boolean ->
             val district = districtNames[which]
             
             if (isChecked) {

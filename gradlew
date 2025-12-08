@@ -5,7 +5,8 @@
 ##############################################################################
 
 # Add default JVM options here
-DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+# Keep empty to avoid quoting issues with some shells
+DEFAULT_JVM_OPTS=""
 
 # Use the maximum available, or set MAX_FD != -1 to use that value.
 MAX_FD=maximum
